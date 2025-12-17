@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PocketFarm · 钱包里的口袋农场</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      background: #f7f8fa;
+      color: #222;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #6bcf9a, #3bb78f);
+      color: #fff;
+      padding: 48px 24px;
+    }
+    header h1 {
+      margin: 0 0 12px;
+      font-size: 36px;
+    }
+    header p {
+      font-size: 18px;
+      opacity: 0.95;
+      max-width: 800px;
+    }
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    section {
+      background: #fff;
+      border-radius: 14px;
+      padding: 28px 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+    }
+    section h2 {
+      margin-top: 0;
+      font-size: 26px;
+      border-left: 6px solid #3bb78f;
+      padding-left: 12px;
+    }
+    section h3 {
+      margin-top: 28px;
+      font-size: 20px;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    code, pre {
+      background: #0f172a;
+      color: #e5e7eb;
+      border-radius: 10px;
+      padding: 16px;
+      display: block;
+      overflow-x: auto;
+      font-size: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    footer {
+      text-align: center;
+      color: #666;
+      padding: 32px 16px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌱 PocketFarm</h1>
+  <p>
+    PocketFarm 是一个内嵌在 Web3 钱包内的「口袋农场」轻量社交游戏，
+    通过签到、种植、偷菜、防守与排行榜，
+    让用户每天都愿意打开钱包。
+  </p>
+</header>
+
+<nav style="background:#fff; padding:16px 20px; box-shadow:0 2px 8px rgba(0,0,0,0.05); position:sticky; top:0; z-index:10;">
+  <a href="#farm" style="margin-right:16px;">🌱 农场</a>
+  <a href="#leaderboard" style="margin-right:16px;">🏆 排名榜</a>
+  <a href="#steal" style="margin-right:16px;">🥷 偷菜</a>
+  <a href="#shop">🛒 商店</a>
+</nav>
+
+<main>
+
+  <section id="farm">
+    <h2>🌱 农场页面（Farm）</h2>
+    <p>我的农田 · 作物成长 · 偷菜与防守</p>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:20px;">
+      <!-- 农田格子 -->
+      <div class="card">
+        <h4>🥕 胡萝卜</h4>
+        <p>状态：<strong>成长中</strong></p>
+        <p>成熟倒计时：⏳ 02:15:20</p>
+      </div>
+
+      <div class="card" style="border:2px solid #22c55e; background:#ecfdf5;">
+        <h4>🌽 玉米</h4>
+        <p>状态：<strong>可收获</strong></p>
+        <button>🌾 收获</button>
+      </div>
+
+      <div class="card" style="border:2px dashed #f59e0b; background:#fff7ed;">
+        <h4>🍅 番茄</h4>
+        <p>状态：<strong>可被偷</strong></p>
+        <button>🛡 使用防护</button>
+      </div>
+
+      <div class="card" style="opacity:0.6;">
+        <h4>🪴 空地</h4>
+        <button>➕ 种植</button>
+      </div>
+
+      <div class="card" style="opacity:0.6;">
+        <h4>🪴 空地</h4>
+        <button>➕ 种植</button>
+      </div>
+
+      <div class="card" style="opacity:0.6;">
+        <h4>🪴 空地</h4>
+        <button>➕ 种植</button>
+      </div>
+    </div>
+
+    <div style="margin-top:24px; padding:16px; background:#f8fafc; border-radius:12px;">
+      <p>今日状态：</p>
+      <ul>
+        <li>今日已偷：2 / 3</li>
+        <li>今日已被偷：1 次</li>
+        <li>防护剩余时间：30 分钟</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="leaderboard">
+    <h2>🏆 排名榜页面（Leaderboard）</h2>
+    <p>实时（准实时）展示全服农场成绩，强调轻竞争与成就感。</p>
+
+    <div style="margin:16px 0;">
+      <button onclick="switchBoard('daily')">今日榜</button>
+      <button onclick="switchBoard('weekly')">本周榜</button>
+      <button onclick="switchBoard('all')">总榜</button>
+    </div>
+
+    <table style="width:100%; border-collapse:collapse;">
+      <thead>
+        <tr style="background:#f1f5f9;">
+          <th style="padding:8px; text-align:left;">排名</th>
+          <th style="padding:8px; text-align:left;">农场</th>
+          <th style="padding:8px; text-align:right;">积分</th>
+          <th style="padding:8px; text-align:center;">趋势</th>
+        </tr>
+      </thead>
+      <tbody id="leaderboardBody"></tbody>
+    </table>
+
+    <p style="margin-top:12px; font-size:14px; color:#666;">
+      * 我的排名将始终高亮显示
+    </p>
+  </section>
+
+  <section id="steal">
+    <h2>🥷 偷别人农场（Steal）</h2>
+    <p>访问好友农场，寻找可被偷的成熟作物。</p>
+
+    <div style="margin:12px 0; padding:12px; background:#f1f5f9; border-radius:10px;">
+      <strong>好友农场：</strong> Farmer#B2
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:16px;">
+      <div class="card" style="border:2px solid #ef4444; background:#fef2f2;">
+        <h4>🍓 草莓</h4>
+        <p>状态：<strong>可偷</strong></p>
+        <button onclick="stealCrop('🍓 草莓')">🥷 偷菜</button>
+      </div>
+
+      <div class="card" style="opacity:0.5;">
+        <h4>🥬 生菜</h4>
+        <p>状态：成长中</p>
+      </div>
+
+      <div class="card" style="opacity:0.5;">
+        <h4>🥔 土豆</h4>
+        <p>状态：已被保护</p>
+      </div>
+    </div>
+
+    <div id="stealFeedback" style="margin-top:20px; font-weight:bold;"></div>
+  </section>
+
+  <section id="shop">
+    <h2>🛒 商店页面（Shop）</h2>
+    <p>游戏内经济系统入口，承担消耗与变现职能。</p>
+    <ul>
+      <li>种子购买</li>
+      <li>防护道具</li>
+      <li>NFT 装饰（展示型）</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>一、产品定位</h2>
+    <ul>
+      <li><strong>类型：</strong>钱包原生 · 轻量链上社交游戏</li>
+      <li><strong>目标：</strong>提升 DAU / 留存 / 钱包情感绑定</li>
+      <li><strong>核心玩法：</strong>签到 → 种植 → 偷菜 → 防守 → 排名</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>二、整体系统架构</h2>
+    <pre>
+用户浏览器 / 钱包 WebView
+        ↓
+前端 Web App（Farm / Leaderboard）
+        ↓
+后端服务（状态 / 排名 / 防刷）
+        ↓
+智能合约（偷菜行为 / NFT）
+    </pre>
+  </section>
+
+  <section>
+    <h2>三、核心玩法模块</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>🌱 农场</h3>
+        <p>每个钱包地址即一个农场，拥有多块土地，可种植作物并等待成熟。</p>
+      </div>
+      <div class="card">
+        <h3>🥷 偷菜</h3>
+        <p>成熟作物可被好友偷取一部分，结果链上可验证。</p>
+      </div>
+      <div class="card">
+        <h3>🛡 防守</h3>
+        <p>使用防护罩、稻草人等道具，降低被偷概率。</p>
+      </div>
+      <div class="card">
+        <h3>🏆 排名榜</h3>
+        <p>今日榜 / 周榜 / 总榜，展示全服农场成绩与变化。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>四、排行榜设计</h2>
+    <ul>
+      <li>实时（准实时）更新，链下计算</li>
+      <li>始终高亮「我的排名」</li>
+      <li>仅展示名次变化，不展示差距</li>
+      <li>排名奖励以 NFT / 装饰为主</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>五、数值模型（摘要）</h2>
+    <ul>
+      <li>单块作物最大被偷比例：30%</li>
+      <li>单次偷菜最大比例：10%</li>
+      <li>偷菜收益 20% 销毁（Sink）</li>
+      <li>新手 48 小时保护期</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>六、上链策略（最小可信）</h2>
+    <ul>
+      <li>仅偷菜行为上链（事件）</li>
+      <li>排名 / 积分 / 成长逻辑不上链</li>
+      <li>支持 Meta-Transaction（用户不付 Gas）</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>七、核心智能合约接口</h2>
+    <pre>
+interface IPocketFarmSteal {
+    event StealExecuted(
+        address indexed fromFarm,
+        address indexed toFarm,
+        uint256 cropId,
+        uint256 amount,
+        uint256 timestamp
+    );
+
+    function steal(
+        address fromFarm,
+        uint256 cropId,
+        uint256 amount,
+        uint256 nonce,
+        bytes calldata signature
+    ) external;
+}
+    </pre>
+  </section>
+
+  <section>
+    <h2>八、MVP 合约清单</h2>
+    <ul>
+      <li>✅ PocketFarmSteal 合约（必需）</li>
+      <li>⭕ NFT 合约（v1 扩展）</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>九、钱包连接 & 我的农场（Demo）</h2>
+    <p>以下为最小可用示例，展示如何在钱包 WebView 中读取地址并模拟农场状态。</p>
+
+    <button id="connectBtn">🔗 连接钱包</button>
+    <p id="walletStatus">未连接</p>
+
+    <div id="myFarm" style="display:none; margin-top:16px;">
+      <h3>我的农场</h3>
+      <ul>
+        <li>钱包地址：<span id="walletAddress"></span></li>
+        <li>当前积分：<span id="farmScore">120</span></li>
+        <li>当前排名：#<span id="farmRank">256</span></li>
+      </ul>
+      <button id="stealBtn">🥷 去偷菜（模拟）</button>
+      <p id="stealResult"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  PocketFarm · Wallet Native Social Game · Grow, Steal, Rank
+</footer>
+
+<script>
+  // ===== 钱包连接（EIP-1193 兼容） =====
+  const connectBtn = document.getElementById('connectBtn');
+  const walletStatus = document.getElementById('walletStatus');
+  const myFarm = document.getElementById('myFarm');
+  const walletAddressSpan = document.getElementById('walletAddress');
+
+  connectBtn.onclick = async () => {
+    if (!window.ethereum) {
+      walletStatus.innerText = '未检测到钱包环境';
+      return;
+    }
+
+    try {
+      const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+      const address = accounts[0];
+      walletStatus.innerText = '已连接';
+      walletAddressSpan.innerText = address;
+      myFarm.style.display = 'block';
+    } catch (err) {
+      walletStatus.innerText = '连接失败';
+    }
+  };
+
+  // ===== 偷菜模拟（真实环境由后端 + 合约完成） =====
+  const stealBtn = document.getElementById('stealBtn');
+  const stealResult = document.getElementById('stealResult');
+
+  stealBtn.onclick = () => {
+    stealResult.innerText = '⛓ 已提交偷菜请求，等待链上确认（Demo）';
+    setTimeout(() => {
+      stealResult.innerText = '✅ 偷菜成功，获得 +5 积分';
+    }, 1200);
+  };
+  // ===== 排行榜 Mock 数据 =====
+  const leaderboardData = {
+    daily: [
+      { rank: 1, name: 'Farmer#A1', score: 560, trend: 'up' },
+      { rank: 2, name: 'Farmer#B2', score: 520, trend: 'down' },
+      { rank: 3, name: 'Farmer#C3', score: 500, trend: 'up' },
+      { rank: 4, name: 'Farmer#D4', score: 460, trend: 'same' },
+      { rank: 5, name: 'You', score: 450, trend: 'up', me: true },
+      { rank: 6, name: 'Farmer#E5', score: 430, trend: 'down' }
+    ],
+    weekly: [
+      { rank: 1, name: 'Farmer#Z9', score: 3200, trend: 'up' },
+      { rank: 2, name: 'You', score: 2980, trend: 'up', me: true },
+      { rank: 3, name: 'Farmer#X8', score: 2870, trend: 'down' }
+    ],
+    all: [
+      { rank: 1, name: 'OG Farmer', score: 12800, trend: 'same' },
+      { rank: 2, name: 'Whale#1', score: 11000, trend: 'up' },
+      { rank: 3, name: 'You', score: 9800, trend: 'up', me: true }
+    ]
+  };
+
+  function renderLeaderboard(type) {
+    const body = document.getElementById('leaderboardBody');
+    body.innerHTML = '';
+    leaderboardData[type].forEach(row => {
+      const tr = document.createElement('tr');
+      if (row.me) {
+        tr.style.background = '#dcfce7';
+        tr.style.fontWeight = 'bold';
+      }
+      tr.innerHTML = `
+        <td style="padding:8px;">#${row.rank}</td>
+        <td style="padding:8px;">${row.name}</td>
+        <td style="padding:8px; text-align:right;">${row.score}</td>
+        <td style="padding:8px; text-align:center;">
+          ${row.trend === 'up' ? '⬆️' : row.trend === 'down' ? '⬇️' : '➖'}
+        </td>
+      `;
+      body.appendChild(tr);
+    });
+  }
+
+  function switchBoard(type) {
+    renderLeaderboard(type);
+  }
+
+  // 默认加载今日榜
+  renderLeaderboard('daily');
+  // ===== 偷别人农场（Demo） =====
+  function stealCrop(cropName) {
+    const feedback = document.getElementById('stealFeedback');
+    feedback.innerText = `⛓ 正在偷取 ${cropName}...`;
+    setTimeout(() => {
+      feedback.innerText = `✅ 成功偷到 ${cropName}，获得 +8 积分`;
+    }, 1200);
+  }
+
+</script>
+</body>
+</html>
